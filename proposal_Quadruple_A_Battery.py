@@ -27,8 +27,11 @@ def _():
     import statsmodels.formula.api as smf
     from getpass import getpass
     import requests
+    import os
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
 
-    return mo, pd, requests
+    return ZoneInfo, datetime, mo, pd, requests, timedelta
 
 
 @app.cell(hide_code=True)
@@ -57,7 +60,7 @@ def _(mo):
 
 @app.cell
 def _():
-    # API key: pqt_live_ZC6SNkheNOkJ321qyS949l5aqsEpqeIB3J0sk24Z0m2
+    # API key: tpw_oj4-wWLf_9Zm9YGX3LYNdeA33Mt1bsP8C3d6XUtmM
     return
 
 
@@ -70,201 +73,194 @@ def _(mo):
 
 
 @app.cell
-def _(pd, requests):
-    api_key = "pqt_live_ZC6SNkheNOkJ321qyS949l5aqsEpqeIB3J0sk24Z0m2"
+def _(mo, requests):
+    api_url = "https://api.themeparks.wiki/v1"
 
-    base_url = "https://api.parkqueuetimes.com/v1"
-    headers = {"x-api-key": api_key}
+    orlando_resorts = {
+        "universalresort_orlando",
+        "waltdisneyworldresort",
+        "seaworldorlandoresort",
+        "legolandorlandoresort",
+        "peppapigthemeparkfloridadestination",
+    }
 
-    response = requests.get(f"{base_url}/parks", headers=headers)
-    response.raise_for_status()
-
-    parks = pd.DataFrame(response.json()["data"])
-
-    print(parks[["id", "name"]].to_string(index=False))
-    return base_url, headers, parks
-
-
-@app.cell
-def _(parks):
-    park_names = [
-        "Magic Kingdom",
-        "Epcot",
-        "Hollywood Studios",
-        "Animal Kingdom",
-        "Universal Studios Florida",
-        "Islands of Adventure",
-        "Epic Universe"
-    ]
-
-    selected_parks = parks[
-        parks["name"].str.contains(
-            "|".join(park_names), case=False, na=False
-        )
-    ]
-
-    print(selected_parks[["id", "name"]])
-    return (selected_parks,)
-
-
-@app.cell
-def _(base_url, headers, mo, pd, requests, selected_parks):
-    coverage_list = []
-
-    for _, park in selected_parks.iterrows():
-        r = requests.get(
-            f"{base_url}/parks/{park['id']}/history/coverage",
+    def themeparks_get(path, *, params=None, headers=None):
+        response = requests.get(
+            f"{api_url}/{path}",
+            params=params,
             headers=headers,
-            timeout=30
+            timeout=60,
         )
-        r.raise_for_status()
-        result = r.json()
+        response.raise_for_status()
+        return response.json()
 
-        coverage_list.append({
-            "park": park["name"],
-            "first_date": result["data"].get("firstDate"),
-            "last_date": result["data"].get("lastDate"),
-            "accessible_from": result["meta"]["access"].get("from")
-        })
+    orlando_parks = sorted(
+        [
+            (destination["name"], park["name"], park["id"])
+            for destination in themeparks_get("destinations")["destinations"]
+            if destination["slug"] in orlando_resorts
+            for park in destination["parks"]
+        ],
+        key=lambda park: (park[0], park[1]),
+    )
 
-    coverage_table = pd.DataFrame(coverage_list)
+    mo.stop(not orlando_parks, mo.md("No matching Orlando-area parks were found."))
+    return orlando_parks, themeparks_get
 
-    mo.ui.table(coverage_table)
+
+@app.cell
+def _(mo):
+    history_key_input = mo.ui.text(
+        label="ThemeParks.wiki API key",
+        kind="password",
+    ).form(submit_button_label="Load 30 days")
+
+    history_key_input
+    return (history_key_input,)
+
+
+@app.cell
+def _(
+    ZoneInfo,
+    datetime,
+    history_key_input,
+    mo,
+    orlando_parks,
+    pd,
+    requests,
+    themeparks_get,
+    timedelta,
+):
+    history_key = (history_key_input.value or "").strip()
+    mo.stop(not history_key, mo.md("Enter your API key and click **Load 30 days**."))
+
+    history_end = datetime.now(ZoneInfo("America/New_York")).date()
+    history_start = history_end - timedelta(days=29)
+
+    history_rows = []
+    history_errors = []
+
+    for _resort, _park_name, _park_id in orlando_parks:
+        try:
+            _payload = themeparks_get(
+                f"entity/{_park_id}/history/daily",
+                params={
+                    "from": history_start.isoformat(),
+                    "to": history_end.isoformat(),
+                },
+                headers={"x-api-key": history_key},
+            )
+            _entities = _payload["entities"]
+        except requests.HTTPError as _error:
+            history_errors.append({
+                "park": _park_name,
+                "error": f"HTTP {_error.response.status_code}",
+            })
+            continue
+        except (requests.RequestException, ValueError, KeyError) as _error:
+            history_errors.append({
+                "park": _park_name,
+                "error": type(_error).__name__,
+            })
+            continue
+
+        for _entity in _entities:
+            if _entity["entityType"] != "ATTRACTION":
+                continue
+            for _day in _entity["days"]:
+                history_rows.append({
+                    **_day,
+                    "resort": _resort,
+                    "park": _park_name,
+                    "park_id": _park_id,
+                    "attraction": _entity["name"],
+                    "attraction_id": _entity["id"],
+                })
+
+    orlando_history = (
+        pd.json_normalize(history_rows)
+        if history_rows
+        else pd.DataFrame(columns=["date", "park", "park_id", "attraction"])
+    )
+    return history_end, history_errors, history_start, orlando_history
+
+
+@app.cell
+def _(mo, orlando_parks):
+    park_slider = mo.ui.slider(
+        start=0,
+        stop=len(orlando_parks),
+        step=1,
+        value=0,
+        label="Park (0 = all parks)",
+        show_value=True,
+    )
+    park_slider
+    return (park_slider,)
+
+
+@app.cell
+def _(
+    history_end,
+    history_errors,
+    history_start,
+    mo,
+    orlando_history,
+    orlando_parks,
+    park_slider,
+):
+    if park_slider.value == 0:
+        selected_park = "All parks"
+        history_view = orlando_history
+    else:
+        _, selected_park, _selected_id = orlando_parks[park_slider.value - 1]
+        history_view = orlando_history.loc[
+            orlando_history["park_id"].eq(_selected_id)
+        ]
+
+    _front = [
+        "date",
+        "park",
+        "attraction",
+        "standby.median",
+        "standby.mean",
+        "standby.p90",
+        "operatingMinutes",
+    ]
+    _columns = [col for col in _front if col in history_view.columns]
+    _columns += [col for col in history_view.columns if col not in _columns]
+
+    _outputs = [
+        mo.md(f"### {selected_park}"),
+        mo.md(
+            f"{history_start} to {history_end} · "
+            f"{len(history_view):,} attraction-day records"
+        ),
+    ]
+
+    if history_errors:
+        _outputs.append(mo.md("**Parks with loading errors**"))
+        _outputs.append(mo.ui.table(history_errors))
+
+    if history_view.empty:
+        _outputs.append(mo.md("No attraction history was returned for this selection."))
+    else:
+        _outputs.append(
+            mo.ui.table(
+                history_view[_columns].sort_values(
+                    ["date", "park", "attraction"],
+                    ascending=[False, True, True],
+                ),
+                pagination=True,
+            )
+        )
+
+    mo.vstack(_outputs)
     return
 
 
 @app.cell
 def _():
-    start_date = "2026-12-02"
-    end_date = "2026-12-03"
-    return end_date, start_date
-
-
-@app.cell
-def _(base_url, end_date, headers, pd, requests, selected_parks, start_date):
-    def load_wait_times(granularity):
-        frames = []
-
-        for _, park in selected_parks.iterrows():
-
-            params = {
-                "from": start_date,
-                "to": (
-                    pd.Timestamp(end_date) + pd.Timedelta(days=1)
-                ).strftime("%Y-%m-%d"),
-                "granularity": granularity,
-                "groupBy": "ride"
-            }
-
-            while True:
-                r = requests.get(
-                    f"{base_url}/parks/{park['id']}/history",
-                    headers=headers,
-                    params=params,
-                    timeout=60
-                )
-
-                if not r.ok:
-                    raise RuntimeError(f"{r.status_code}: {r.text}")
-
-                result = r.json()
-
-                frame = pd.DataFrame(result["data"]["rows"])
-                frame["park_id"] = park["id"]
-                frame["park_name"] = park["name"]
-
-                frames.append(frame)
-
-                cursor = result["meta"].get("nextCursor")
-
-                if not cursor:
-                    break
-
-                params["cursor"] = cursor
-
-        return pd.concat(frames, ignore_index=True)
-
-    return (load_wait_times,)
-
-
-@app.cell
-def _(load_wait_times):
-    hourly_raw = load_wait_times("hour")
-    daily_raw = load_wait_times("day")
-
-    print("Hourly data:", hourly_raw.shape)
-    print("Daily data:", daily_raw.shape)
-    return daily_raw, hourly_raw
-
-
-@app.cell
-def _(daily_raw, hourly_raw, mo):
-    mo.ui.tabs({
-        "Hourly Data": mo.ui.table(hourly_raw, page_size=10),
-        "Daily Data": mo.ui.table(daily_raw, page_size=10)
-    })
-    return
-
-
-@app.cell
-def _(daily_raw, hourly_raw, pd):
-    def clean_wait_times(df):
-        df = df.copy()
-
-        df["date"] = pd.to_datetime(df["date"])
-        df["weekday"] = df["date"].dt.day_name()
-        df["month"] = df["date"].dt.month
-
-        df = df.rename(columns={
-            "rideId": "ride_id",
-            "rideName": "ride_name",
-            "avgWait": "wait_time",
-            "peakWait": "peak_wait"
-        })
-
-        df = df[
-            (df["openReadings"] > 0) &
-            (df["waitReadings"] > 0) &
-            (df["wait_time"].notna())
-        ].copy()
-
-        df["resort"] = df["park_id"].map(
-            lambda x: "Universal Orlando"
-            if x in [53, 54, 56]
-            else "Walt Disney World"
-        )
-
-        return df
-
-    hourly_wait = clean_wait_times(hourly_raw)
-    daily_wait = clean_wait_times(daily_raw)
-    return daily_wait, hourly_wait
-
-
-@app.cell
-def _(daily_wait, hourly_wait, mo, pd):
-    data_overview = pd.DataFrame({
-        "Dataset": ["Hourly", "Daily"],
-        "Observations": [len(hourly_wait), len(daily_wait)],
-        "Variables": [
-            hourly_wait.shape[1],
-            daily_wait.shape[1]
-        ],
-        "Parks": [
-            hourly_wait["park_id"].nunique(),
-            daily_wait["park_id"].nunique()
-        ],
-        "Rides": [
-            hourly_wait["ride_id"].nunique(),
-            daily_wait["ride_id"].nunique()
-        ],
-        "Days": [
-            hourly_wait["date"].nunique(),
-            daily_wait["date"].nunique()
-        ]
-    })
-
-    mo.ui.table(data_overview)
     return
 
 
