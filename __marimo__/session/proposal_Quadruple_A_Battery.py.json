@@ -20,18 +20,25 @@
     },
     {
       "id": "MJUe",
-      "code_hash": "724241c4e7df7f9fd5daa1c8bed89468",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "vblA",
-      "code_hash": "5d9e727ea2fa0e79672fff4baf20930d",
+      "code_hash": "a764b803b5b1900a430bc0e3e7b0693c",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"1-question\">1. Question</h2>\n<span class=\"paragraph\"><strong>Topic: Predicting Theme Park Ride Wait Times</strong></span>\n<span class=\"paragraph\"><strong>Research Question:</strong> How do ride wait times vary by time of day, day of the week, and ride characteristics?</span>\n<span class=\"paragraph\">Use time, weekday, and ride identity to predict how long visitors might wait.</span></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "fccfeee2beab7c427b4b8806647e0036",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"1-question\">1. Question</h2>\n<span class=\"paragraph\">To what extent do time of day, day of week, and individual rides predict posted standby wait times at Walt Disney World and Universal Orlando between June and September 2026?</span></span>"
           }
         }
       ],
@@ -39,15 +46,21 @@
     },
     {
       "id": "bkHC",
-      "code_hash": "4670c4f5a834112454f4704493793f70",
+      "code_hash": "f66a67a8a1f68da276366e337336f830",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"2-dataset\">2. Dataset</h2>\n<h3 id=\"data-1-httpschartthemagiccomopen-data\">Data 1: <a href=\"https://chartthemagic.com/open-data\" rel=\"noopener noreferrer\" target=\"_blank\">https://chartthemagic.com/open-data</a></h3>\n<h3 id=\"data-2-httpshuggingfacecodatasetsmatanzigdisney-theme-park-queue-dynamics\">Data 2: <a href=\"https://huggingface.co/datasets/matanzig/Disney-Theme-Park-Queue-Dynamics\" rel=\"noopener noreferrer\" target=\"_blank\">https://huggingface.co/datasets/matanzig/Disney-Theme-Park-Queue-Dynamics</a></h3></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"2-dataset\">2. Dataset</h2>\n<span class=\"paragraph\">We will use the Chart the Magic open wait-time dataset (chartthemagic.com/open-data, CC BY 4.0). The data comes from ThemeParks.wiki and records posted wait times for major rides at Walt Disney World and Universal Orlando every 10 minutes.</span>\n<span class=\"paragraph\">We will use four months of data from June to September 2026, including two types of files. The daily file includes information such as park, ride, average wait time, peak posted wait time, and number of readings for each day. We will use this to compare wait times across days of the week and different attractions. The hourly file shows average wait times for each ride by hour, averaged over each month. We will use this to look at how wait times change throughout the day.</span>\n<span class=\"paragraph\">We can connect the two files using the ride ID. However, since the hourly data is averaged by month, we cannot directly compare time of day and day of week together. Instead, we will analyze them separately.</span></span>"
           }
         }
       ],
+      "console": []
+    },
+    {
+      "id": "bQHO",
+      "code_hash": null,
+      "outputs": [],
       "console": []
     },
     {
@@ -65,30 +78,150 @@
     },
     {
       "id": "PKri",
-      "code_hash": "3a1847c18a05702a193bad06b921c730",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "Xref",
-      "code_hash": "fccd369097e933c45022f9e8e3f78f92",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "SFPL",
-      "code_hash": "0cc18f561d37511ceb274ac73352e4ca",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "BYtC",
-      "code_hash": "bdf3bf9ce47c9ed9bb4f6d32ec1a074b",
+      "code_hash": "959a2a7ee4fd56fff8f7481bc4eebc16",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"data-2\">Data 2</h3></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": " id                            name\n  2                     Thorpe Park\n  3                    Alton Towers\n  1                   Paultons Park\n 63              Seaworld San Diego\n 61                Seaworld Orlando\n  4 Chessington World Of Adventures\n  5                Legoland Windsor\n  6                Legoland Orlando\n  8               Legoland New York\n  7             Legoland California\n  9                Legoland Billund\n 12                  Legoland Korea\n 11                  Legoland Japan\n 10            Legoland Deutschland\n 18          Peppa Pig Park Germany\n 13    Peppa Pig Theme Park Florida\n 14                       Gardaland\n 16                      Heide Park\n 17                        Knoebels\n 15                Djurs Sommerland\n 21                   Bobbejaanland\n 20              Movie Park Germany\n 19                       Kennywood\n 23    Parque De Atracciones Madrid\n 24            Parque Warner Madrid\n 22                    Mirabilandia\n 25                Disneyland Paris\n 28                        Efteling\n 29                   Phantasialand\n 30                        Liseberg\n 32                    Parc Asterix\n 31                     Europa Park\n 37                     Bellewaerde\n 35                  Walibi Holland\n 33                       Toverland\n 36                  Walibi Belgium\n 38              Walibi Rhone Alpes\n 39                       Dollywood\n 40              Silver Dollar City\n 41               Knotts Berry Farm\n 45                     Cedar Point\n 43                       Carowinds\n 44              Canadas Wonderland\n 42                    Kings Island\n 47                   Worlds Of Fun\n 46       Californias Great America\n 48             Michigans Adventure\n 50                     Valley Fair\n 51                     Dorney Park\n 49                  Kings Dominion\n 54  Universal Islands Of Adventure\n 53  Universal Studios Florida Park\n 52     Universal Studios Hollywood\n 55           Universal Volcano Bay\n 56         Universal Epic Universe\n 91      Shanghai Disneyland Resort\n 60                  Animal Kingdom\n 59               Hollywood Studios\n 58                           Epcot\n 57                   Magic Kingdom\n 90     Disney California Adventure\n 89                 Disneyland Park\n 62            Seaworld San Antonio\n 94          Sesame Place Langhorne\n 64             Busch Gardens Tampa\n 65      Busch Gardens Williamsburg\n 67          Six Flags Over Georgia\n 68              Six Flags St Louis\n 66            Six Flags Over Texas\n 69       Six Flags Great Adventure\n 70        Six Flags Magic Mountain\n 71         Six Flags Great America\n 74     Six Flags Discovery Kingdom\n 73               Six Flags America\n 72          Six Flags Fiesta Texas\n 76                The Great Escape\n 75           Six Flags New England\n 77                Six Flags Mexico\n 78               La Ronde Montreal\n 79           Six Flags Darien Lake\n 80         Six Flags Frontier City\n 83                    Energylandia\n 81                      Plopsaland\n 82          Plopsaland Deutschland\n 88              Pleasurewood Hills\n 92                   Flamingo Land\n 84        Blackpool Pleasure Beach\n 85                     Futuroscope\n 95                Tokyo Disneyland\n 86                      Hansa-Park\n102            Hong Kong Disneyland\n 93                     Hersheypark\n 96                 Tokyo DisneySea\n 99              Chimelong Paradise\n100         Chimelong Ocean Kingdom\n103       Universal Studios Beijing\n101            Chimelong Water Park\n 98                   Caribbean Bay\n 97                        Everland\n 87             Port Aventura World\n104         Universal Studios Japan\n105                 Fuji-Q Highland\n106            Ocean Park Hong Kong\n107                       Nigloland\n108        Warner Bros. Movie World\n110              Beto Carrero World\n111                  Lake Compounce\n109            Sea World Gold Coast\n113                      Gr\u00f6na Lund\n112                   Adventureland\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Xref",
+      "code_hash": "c17139e937b16ba2f1dbed5114f99844",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "    id                            name\n50  54  Universal Islands Of Adventure\n51  53  Universal Studios Florida Park\n54  56         Universal Epic Universe\n56  60                  Animal Kingdom\n57  59               Hollywood Studios\n58  58                           Epcot\n59  57                   Magic Kingdom\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "d1089ddf5fad4aef66d011b29b260bee",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='SFPL-0' random-id='68ae48eb-237f-696c-42d5-f0646efdbe37'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;_marimo_row_id&#92;&quot;:0,&#92;&quot;park&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;,&#92;&quot;first_date&#92;&quot;:&#92;&quot;2024-01-01&#92;&quot;,&#92;&quot;last_date&#92;&quot;:&#92;&quot;2026-12-03&#92;&quot;,&#92;&quot;accessible_from&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:1,&#92;&quot;park&#92;&quot;:&#92;&quot;Universal Studios Florida Park&#92;&quot;,&#92;&quot;first_date&#92;&quot;:&#92;&quot;2024-01-01&#92;&quot;,&#92;&quot;last_date&#92;&quot;:&#92;&quot;2026-12-03&#92;&quot;,&#92;&quot;accessible_from&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:2,&#92;&quot;park&#92;&quot;:&#92;&quot;Universal Epic Universe&#92;&quot;,&#92;&quot;first_date&#92;&quot;:&#92;&quot;2025-05-06&#92;&quot;,&#92;&quot;last_date&#92;&quot;:&#92;&quot;2026-12-03&#92;&quot;,&#92;&quot;accessible_from&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:3,&#92;&quot;park&#92;&quot;:&#92;&quot;Animal Kingdom&#92;&quot;,&#92;&quot;first_date&#92;&quot;:&#92;&quot;2024-01-01&#92;&quot;,&#92;&quot;last_date&#92;&quot;:&#92;&quot;2026-12-03&#92;&quot;,&#92;&quot;accessible_from&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:4,&#92;&quot;park&#92;&quot;:&#92;&quot;Hollywood Studios&#92;&quot;,&#92;&quot;first_date&#92;&quot;:&#92;&quot;2024-01-01&#92;&quot;,&#92;&quot;last_date&#92;&quot;:&#92;&quot;2026-12-03&#92;&quot;,&#92;&quot;accessible_from&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:5,&#92;&quot;park&#92;&quot;:&#92;&quot;Epcot&#92;&quot;,&#92;&quot;first_date&#92;&quot;:&#92;&quot;2024-01-01&#92;&quot;,&#92;&quot;last_date&#92;&quot;:&#92;&quot;2026-12-03&#92;&quot;,&#92;&quot;accessible_from&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:6,&#92;&quot;park&#92;&quot;:&#92;&quot;Magic Kingdom&#92;&quot;,&#92;&quot;first_date&#92;&quot;:&#92;&quot;2024-01-01&#92;&quot;,&#92;&quot;last_date&#92;&quot;:&#92;&quot;2026-12-03&#92;&quot;,&#92;&quot;accessible_from&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;}]&quot;' data-total-rows='7' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;park&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;first_date&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;last_date&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;accessible_from&quot;,[&quot;string&quot;,&quot;object&quot;]]]' data-selection='&quot;multi&quot;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='true' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZVxS",
+      "code_hash": "be7a233bbfa57ca88c51f0aa932076a7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wErc",
+      "code_hash": "67ae3910530e9259cfb748e90145af0c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ERIz",
+      "code_hash": "a83cc8936d149013e1d68e1e9afb2dd5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Hourly data: (1736, 11)\nDaily data: (204, 11)\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "QcmW",
+      "code_hash": "0c7b1308ea9e666c40d96da4137a3c7d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='QcmW-2' random-id='8b744490-6748-0e8b-472e-ec97411e6e88'><marimo-tabs data-initial-value='&quot;&quot;' data-label='null' data-tabs='[&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eHourly Data&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;,&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eDaily Data&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;]' data-orientation='&quot;horizontal&quot;'><div data-kind='tab'><marimo-ui-element object-id='QcmW-0' random-id='d035ce0c-4268-8be4-7965-b818bf3f764a'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;_marimo_row_id&#92;&quot;:0,&#92;&quot;rideId&#92;&quot;:2872,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Caro-Seuss-el&#92;&#92;u2122&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;hour&#92;&quot;:9,&#92;&quot;readings&#92;&quot;:2,&#92;&quot;openReadings&#92;&quot;:2,&#92;&quot;waitReadings&#92;&quot;:2,&#92;&quot;avgWait&#92;&quot;:5.0,&#92;&quot;peakWait&#92;&quot;:5.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:1,&#92;&quot;rideId&#92;&quot;:2873,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Doctor Doom&#x27;s Fearfall&#92;&#92;u00ae&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;hour&#92;&quot;:9,&#92;&quot;readings&#92;&quot;:4,&#92;&quot;openReadings&#92;&quot;:3,&#92;&quot;waitReadings&#92;&quot;:3,&#92;&quot;avgWait&#92;&quot;:10.0,&#92;&quot;peakWait&#92;&quot;:10.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:2,&#92;&quot;rideId&#92;&quot;:2874,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Dudley Do-Right&#x27;s Ripsaw Falls&#92;&#92;u00ae&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;hour&#92;&quot;:9,&#92;&quot;readings&#92;&quot;:2,&#92;&quot;openReadings&#92;&quot;:2,&#92;&quot;waitReadings&#92;&quot;:2,&#92;&quot;avgWait&#92;&quot;:5.0,&#92;&quot;peakWait&#92;&quot;:5.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:3,&#92;&quot;rideId&#92;&quot;:2875,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Flight of the Hippogriff&#92;&#92;u2122&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;hour&#92;&quot;:9,&#92;&quot;readings&#92;&quot;:2,&#92;&quot;openReadings&#92;&quot;:2,&#92;&quot;waitReadings&#92;&quot;:2,&#92;&quot;avgWait&#92;&quot;:5.0,&#92;&quot;peakWait&#92;&quot;:5.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:4,&#92;&quot;rideId&#92;&quot;:2876,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Hagrid&#x27;s Magical Creatures Motorbike Adventure&#92;&#92;u2122&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;hour&#92;&quot;:9,&#92;&quot;readings&#92;&quot;:3,&#92;&quot;openReadings&#92;&quot;:3,&#92;&quot;waitReadings&#92;&quot;:3,&#92;&quot;avgWait&#92;&quot;:38.3,&#92;&quot;peakWait&#92;&quot;:45.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:5,&#92;&quot;rideId&#92;&quot;:2877,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Harry Potter and the Forbidden Journey&#92;&#92;u2122&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;hour&#92;&quot;:9,&#92;&quot;readings&#92;&quot;:2,&#92;&quot;openReadings&#92;&quot;:2,&#92;&quot;waitReadings&#92;&quot;:2,&#92;&quot;avgWait&#92;&quot;:10.0,&#92;&quot;peakWait&#92;&quot;:10.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:6,&#92;&quot;rideId&#92;&quot;:2878,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Hogwarts Express&#92;&#92;u2122 - Hogsmeade&#92;&#92;u2122 Station&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;hour&#92;&quot;:9,&#92;&quot;readings&#92;&quot;:2,&#92;&quot;openReadings&#92;&quot;:0,&#92;&quot;waitReadings&#92;&quot;:0,&#92;&quot;avgWait&#92;&quot;:NaN,&#92;&quot;peakWait&#92;&quot;:NaN,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:7,&#92;&quot;rideId&#92;&quot;:2879,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Jurassic World VelociCoaster&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;hour&#92;&quot;:9,&#92;&quot;readings&#92;&quot;:2,&#92;&quot;openReadings&#92;&quot;:2,&#92;&quot;waitReadings&#92;&quot;:2,&#92;&quot;avgWait&#92;&quot;:15.0,&#92;&quot;peakWait&#92;&quot;:15.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:8,&#92;&quot;rideId&#92;&quot;:2880,&#92;&quot;rideName&#92;&quot;:&#92;&quot;One Fish, Two Fish, Red Fish, Blue Fish&#92;&#92;u2122&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;hour&#92;&quot;:9,&#92;&quot;readings&#92;&quot;:2,&#92;&quot;openReadings&#92;&quot;:2,&#92;&quot;waitReadings&#92;&quot;:2,&#92;&quot;avgWait&#92;&quot;:5.0,&#92;&quot;peakWait&#92;&quot;:5.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:9,&#92;&quot;rideId&#92;&quot;:2881,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Popeye &amp; Bluto&#x27;s Bilge-Rat Barges&#92;&#92;u00ae&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;hour&#92;&quot;:9,&#92;&quot;readings&#92;&quot;:2,&#92;&quot;openReadings&#92;&quot;:0,&#92;&quot;waitReadings&#92;&quot;:0,&#92;&quot;avgWait&#92;&quot;:NaN,&#92;&quot;peakWait&#92;&quot;:NaN,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;}]&quot;' data-total-rows='1736' data-total-columns='11' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;rideId&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;rideName&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;date&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;hour&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;readings&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;openReadings&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;waitReadings&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;avgWait&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;peakWait&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;park_id&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;park_name&quot;,[&quot;string&quot;,&quot;object&quot;]]]' data-selection='&quot;multi&quot;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='true' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div><div data-kind='tab'><marimo-ui-element object-id='QcmW-1' random-id='9a75cf5d-6450-3d98-b25d-30a399c417af'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;_marimo_row_id&#92;&quot;:0,&#92;&quot;rideId&#92;&quot;:2872,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Caro-Seuss-el&#92;&#92;u2122&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;openHours&#92;&quot;:1,&#92;&quot;readings&#92;&quot;:3,&#92;&quot;openReadings&#92;&quot;:2,&#92;&quot;waitReadings&#92;&quot;:2,&#92;&quot;avgWait&#92;&quot;:5.0,&#92;&quot;peakWait&#92;&quot;:5.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:1,&#92;&quot;rideId&#92;&quot;:2873,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Doctor Doom&#x27;s Fearfall&#92;&#92;u00ae&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;openHours&#92;&quot;:4,&#92;&quot;readings&#92;&quot;:9,&#92;&quot;openReadings&#92;&quot;:7,&#92;&quot;waitReadings&#92;&quot;:7,&#92;&quot;avgWait&#92;&quot;:10.0,&#92;&quot;peakWait&#92;&quot;:15.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:2,&#92;&quot;rideId&#92;&quot;:2874,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Dudley Do-Right&#x27;s Ripsaw Falls&#92;&#92;u00ae&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;openHours&#92;&quot;:1,&#92;&quot;readings&#92;&quot;:3,&#92;&quot;openReadings&#92;&quot;:2,&#92;&quot;waitReadings&#92;&quot;:2,&#92;&quot;avgWait&#92;&quot;:5.0,&#92;&quot;peakWait&#92;&quot;:5.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:3,&#92;&quot;rideId&#92;&quot;:2875,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Flight of the Hippogriff&#92;&#92;u2122&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;openHours&#92;&quot;:7,&#92;&quot;readings&#92;&quot;:12,&#92;&quot;openReadings&#92;&quot;:11,&#92;&quot;waitReadings&#92;&quot;:11,&#92;&quot;avgWait&#92;&quot;:12.7,&#92;&quot;peakWait&#92;&quot;:25.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:4,&#92;&quot;rideId&#92;&quot;:2876,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Hagrid&#x27;s Magical Creatures Motorbike Adventure&#92;&#92;u2122&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;openHours&#92;&quot;:8,&#92;&quot;readings&#92;&quot;:11,&#92;&quot;openReadings&#92;&quot;:10,&#92;&quot;waitReadings&#92;&quot;:10,&#92;&quot;avgWait&#92;&quot;:48.0,&#92;&quot;peakWait&#92;&quot;:60.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:5,&#92;&quot;rideId&#92;&quot;:2877,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Harry Potter and the Forbidden Journey&#92;&#92;u2122&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;openHours&#92;&quot;:1,&#92;&quot;readings&#92;&quot;:3,&#92;&quot;openReadings&#92;&quot;:2,&#92;&quot;waitReadings&#92;&quot;:2,&#92;&quot;avgWait&#92;&quot;:10.0,&#92;&quot;peakWait&#92;&quot;:10.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:6,&#92;&quot;rideId&#92;&quot;:2878,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Hogwarts Express&#92;&#92;u2122 - Hogsmeade&#92;&#92;u2122 Station&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;openHours&#92;&quot;:6,&#92;&quot;readings&#92;&quot;:20,&#92;&quot;openReadings&#92;&quot;:17,&#92;&quot;waitReadings&#92;&quot;:17,&#92;&quot;avgWait&#92;&quot;:29.4,&#92;&quot;peakWait&#92;&quot;:55.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:7,&#92;&quot;rideId&#92;&quot;:2879,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Jurassic World VelociCoaster&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;openHours&#92;&quot;:6,&#92;&quot;readings&#92;&quot;:18,&#92;&quot;openReadings&#92;&quot;:14,&#92;&quot;waitReadings&#92;&quot;:14,&#92;&quot;avgWait&#92;&quot;:16.4,&#92;&quot;peakWait&#92;&quot;:25.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:8,&#92;&quot;rideId&#92;&quot;:2880,&#92;&quot;rideName&#92;&quot;:&#92;&quot;One Fish, Two Fish, Red Fish, Blue Fish&#92;&#92;u2122&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;openHours&#92;&quot;:7,&#92;&quot;readings&#92;&quot;:14,&#92;&quot;openReadings&#92;&quot;:13,&#92;&quot;waitReadings&#92;&quot;:13,&#92;&quot;avgWait&#92;&quot;:10.8,&#92;&quot;peakWait&#92;&quot;:25.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;},{&#92;&quot;_marimo_row_id&#92;&quot;:9,&#92;&quot;rideId&#92;&quot;:2881,&#92;&quot;rideName&#92;&quot;:&#92;&quot;Popeye &amp; Bluto&#x27;s Bilge-Rat Barges&#92;&#92;u00ae&#92;&quot;,&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-02&#92;&quot;,&#92;&quot;openHours&#92;&quot;:1,&#92;&quot;readings&#92;&quot;:6,&#92;&quot;openReadings&#92;&quot;:2,&#92;&quot;waitReadings&#92;&quot;:2,&#92;&quot;avgWait&#92;&quot;:5.0,&#92;&quot;peakWait&#92;&quot;:5.0,&#92;&quot;park_id&#92;&quot;:54,&#92;&quot;park_name&#92;&quot;:&#92;&quot;Universal Islands Of Adventure&#92;&quot;}]&quot;' data-total-rows='204' data-total-columns='11' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;rideId&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;rideName&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;date&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;openHours&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;readings&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;openReadings&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;waitReadings&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;avgWait&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;peakWait&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;park_id&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;park_name&quot;,[&quot;string&quot;,&quot;object&quot;]]]' data-selection='&quot;multi&quot;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='true' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div></marimo-tabs></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "HRrl",
+      "code_hash": "e161aaa1c5d47c91a43d83044ee1ec7e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "gXzi",
+      "code_hash": "2ec9aacf9e9a14fa2dd185339e1f2591",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='gXzi-0' random-id='ecb66060-198a-e260-3a50-8cb65cef4212'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;_marimo_row_id&#92;&quot;:0,&#92;&quot;Dataset&#92;&quot;:&#92;&quot;Hourly&#92;&quot;,&#92;&quot;Observations&#92;&quot;:1460,&#92;&quot;Variables&#92;&quot;:14,&#92;&quot;Parks&#92;&quot;:7,&#92;&quot;Rides&#92;&quot;:93,&#92;&quot;Days&#92;&quot;:2},{&#92;&quot;_marimo_row_id&#92;&quot;:1,&#92;&quot;Dataset&#92;&quot;:&#92;&quot;Daily&#92;&quot;,&#92;&quot;Observations&#92;&quot;:186,&#92;&quot;Variables&#92;&quot;:14,&#92;&quot;Parks&#92;&quot;:7,&#92;&quot;Rides&#92;&quot;:93,&#92;&quot;Days&#92;&quot;:2}]&quot;' data-total-rows='2' data-total-columns='6' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;Dataset&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;Observations&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;Variables&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;Parks&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;Rides&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;Days&quot;,[&quot;integer&quot;,&quot;int64&quot;]]]' data-selection='&quot;multi&quot;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='true' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "3505276999a1d3203a23aa37a92a0326",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"3-motivation\">3. Motivation</h2>\n<span class=\"paragraph\">Theme park visitors often spend a significant amount of time waiting in lines at Walt Disney World and Universal Orlando, which can make it difficult to plan the day efficiently. Understanding how wait times vary by time of day, day of week, and attraction could help visitors decide when to visit the park, when to go on certain rides, and reduce unnecessary waiting. These findings could also help theme park operators better understand demand patterns and improve crowd management.</span></span>"
           }
         }
       ],
@@ -96,37 +229,12 @@
     },
     {
       "id": "RGSE",
-      "code_hash": "f414c49fdd778a4675e1794af49b5dbf",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "Kclp",
-      "code_hash": "9a205d6b80bbdd9509177b8dce88c11c",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "emfo",
-      "code_hash": "631ae94c1cb60ceb9667d1d1980d4dbb",
+      "code_hash": "619ba1f6c8be7daa1e741b107ea601d0",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"3-motivation\">3. Motivation</h2></span>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "Hstk",
-      "code_hash": "9820ddd126a8fe0c81ce14e4a2d1d331",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"4-division-of-labour\">4. Division of Labour</h2></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"4-division-of-labour\">4. Division of Labour</h2>\n<ul>\n<li><strong>Jessica:</strong> Analyze how wait times change throughout the day and identify which hours have the longest wait times.</li>\n<li><strong>Faye:</strong> Analyze how wait times differ across days of the week and compare weekdays and weekends.</li>\n<li><strong>Sean:</strong> Compare wait times across individual rides and identify which rides tend to have longer wait times.</li>\n<li><strong>Xiwen:</strong> Develop and evaluate regression models predicting posted standby wait times: one using day of week and attraction (daily file), and one using time of day and attraction (hourly file), and compare how much each factor explains.</li>\n</ul>\n<span class=\"paragraph\">All team members will contribute to data cleaning, interpreting the results, and reviewing the final notebook.</span></span>"
           }
         }
       ],
