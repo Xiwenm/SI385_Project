@@ -130,8 +130,37 @@ def _(
     # Statistics such as mean and median come directly from the API.
     # This endpoint does not include individual wait-time observations.
 
+    # At the end of your historical data cell
     orlando_history = pd.json_normalize(history_rows)
-    return history_errors, orlando_history
+    return history_end, history_errors, history_start, orlando_history
+
+
+@app.cell
+def _(history_end, history_errors, history_start, mo, orlando_history):
+    # New Marimo cell
+    mo.stop(
+        orlando_history.empty,
+        mo.md("No historical records were loaded. Check `history_errors`.")
+    )
+
+    history_csv_name = (
+        f"orlando_attraction_history_{history_start}_{history_end}.csv"
+    )
+
+    mo.vstack([
+        mo.md(
+            f"**{len(orlando_history):,} daily attraction records** "
+            f"from **{orlando_history['park_id'].nunique()} parks**."
+        ),
+        mo.md(f"**Park requests that failed:** {len(history_errors)}"),
+        mo.download(
+            data=orlando_history.to_csv(index=False).encode("utf-8-sig"),
+            filename=history_csv_name,
+            mimetype="text/csv",
+            label="Download all Orlando history as CSV",
+        ),
+    ])
+    return
 
 
 @app.cell
