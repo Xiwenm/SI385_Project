@@ -1,0 +1,41 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.24.0",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "5d8674188bfbd4627776d5eb234251cd",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "eba259599ca23f3bdf6f6fdcca7fc716",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"temporal-patterns-in-theme-park-wait-times\">Temporal Patterns in Theme Park Wait Times</h1>\n<span class=\"paragraph\"><strong>SI 385 Final Project</strong></span>\n<span class=\"paragraph\"><strong>Team:</strong> Quadruple A Battery</span>\n<span class=\"paragraph\"><strong>Members:</strong> Faye Guan, Jessica Moon, Sean Park, Xiwen Mark</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "b136e27d86cc4fcef6ac31de7637c5ff",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"1-question-and-context\">1. Question and Context</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
