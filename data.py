@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.24.0"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 
@@ -42,7 +42,6 @@ def _(mo, park_csv, park_selector):
 
     mo.vstack([mo.md(f"### {selected_park_name}\n{len(selected_park_data):,} records"), mo.ui.table(selected_park_data, pagination=True, selection=None),
     ])
-    return
 
 
 @app.cell(hide_code=True)
@@ -50,7 +49,6 @@ def _(mo):
     mo.md(r"""
     # EDA
     """)
-    return
 
 
 @app.cell
@@ -70,7 +68,6 @@ def _(mo, park_csv):
     )
 
     mo.ui.table(park_summary, selection=None)
-    return
 
 
 @app.cell
@@ -85,8 +82,6 @@ def _(mo, park_csv):
     )
 
     mo.ui.table(missing_by_park.reset_index())
-
-    return
 
 
 @app.cell
@@ -113,31 +108,29 @@ def _(mo, park_csv_dropped):
     )
 
     mo.ui.table(missing_by_park_.reset_index())
-    return
 
 
 @app.cell
 def _(park_csv_dropped):
     park_csv_dropped.columns.tolist()
-    return
 
 
 @app.cell
 def _(park_csv_dropped):
     drop_now = ['firstOperatingAt', 'lastClosedAt', "showCount"]
     park_csv_cleaned = park_csv_dropped.drop(columns=drop_now)
-    return
+    return (park_csv_cleaned,)
 
 
 @app.cell
-def _(park_csv, pd):
+def _(park_csv, park_csv_cleaned, pd):
     _park_dates = pd.to_datetime(
         park_csv["date"].astype("string").str.strip().str[:10],
         format="%Y-%m-%d",
         errors="coerce",
     )
 
-    park_csv_with_dates = park_csv.assign(
+    park_csv_with_dates = park_csv_cleaned.assign(
         day_of_week=_park_dates.dt.day_name(),
         is_thanksgiving=(
             _park_dates.dt.month.eq(11)
@@ -146,7 +139,6 @@ def _(park_csv, pd):
         ).astype("boolean").mask(_park_dates.isna()),
     )
     park_csv_with_dates
-    return
 
 
 @app.cell
