@@ -1,0 +1,316 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.24.0",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "f1ab4803c60ee908f8c0e3366c54bf87",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "8e040344fc4467a1106fd9e43f1b8601",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"do-walt-disney-world-and-universal-orlando-move-together-and-can-we-forecast-them\">Do Walt Disney World and Universal Orlando move together, and can we forecast them?</h1>\n<span class=\"paragraph\"><strong>Daily posted standby waits, 7 Nov \u2013 6 Dec 2026</strong></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "026fd83793150d5c22d15411ed1de76a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"1-question-and-context\">1. Question and context</h1>\n<span class=\"paragraph\"><strong>Question.</strong> For the attractions that post standby waits at the four Walt Disney World theme parks and the three\nUniversal Orlando theme parks, between 7 November and 5 December 2026:</span>\n<ol>\n<li><strong>Similarity:</strong> do the two resorts' <em>daily average posted standby waits</em> (minutes) rise and fall on the same\n   days, and are weekend and Thanksgiving effects the same size at both?</li>\n<li><strong>Predictability:</strong> how far off, in minutes, is a forecast of tomorrow's daily average that uses only past days,\n   and does any model beat simply repeating yesterday's value?</li>\n</ol>\n<ul>\n<li><strong>Population:</strong> ride-days at the seven theme parks (the water parks are excluded, see 2.2).</li>\n<li><strong>Measurement:</strong> <code>standby.mean</code>, the all-day mean of the posted standby wait for one ride on one day. This is\n  averaged over rides within a park, then over parks within a resort.</li>\n<li><strong>Comparison:</strong> Disney vs Universal, and every forecasting model vs the naive \"same as yesterday\" forecast.</li>\n</ul>\n<span class=\"paragraph\"><strong>It can come out either way.</strong> The two resorts share a city, its weather and the national school calendar, so they\ncould move in lockstep. They also have different guest mixes (Universal's new Epic Universe, more local\nannual-pass holders), so they could diverge. Forecasting could beat the naive benchmark if demand follows a weekly\nrhythm, or fail to if day-to-day moves are mostly shocks.</span>\n<span class=\"paragraph\"><strong>Who would care.</strong></span>\n<ul>\n<li><strong>Visitors</strong> choosing which resort to visit on which day. They need to know whether \"a busy day at Disney\" also\n  means \"a busy day at Universal\", and how much a holiday costs them in minutes.</li>\n<li><strong>Crowd-calendar services</strong> (touring-plan sites) that publish wait forecasts. Our benchmark tells them how much\n  error is unavoidable with one month of history.</li>\n<li><strong>Operations staff</strong> planning ride crews and queue staffing one day ahead.</li>\n</ul>\n<span class=\"paragraph\"><strong>How the question changed.</strong></span>\n<ul>\n<li>The proposal (Xiwenm's draft) asked whether ride <strong>downtime</strong> raises waits at that ride and nearby rides. A\n  month of data gives 29 days per ride, and downtime is concentrated in a few rides, so a ride-level causal\n  regression was not something we could support. We dropped it.</li>\n<li>Sean's draft forecast <strong>Universal only</strong> and fjguan's forecast <strong>one park at a time</strong>. The question compares two\n  resorts, so we now treat both resorts in parallel with the same models, and compare them directly.</li>\n<li>\"Predicted\" is narrowed to <strong>one day ahead</strong>. With 29 days there is not enough history to evaluate week-ahead\n  forecasts honestly (see Section 4).</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "9dc9a2501fa2c3ca3ee6cb113cc01726",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"2-exploratory-data-analysis\">2. Exploratory data analysis</h1>\n<span class=\"paragraph\">Each subsection ends with <strong>\u2192 Decision</strong>, which states what the finding changed in the analysis.</span>\n<h2 id=\"21-what-is-in-the-file\">2.1 What is in the file</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "fd638a2067ec9118356a55f6cd6f2504",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "01730120e484c9cf410f4fbd3946abc6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='PKri-0' random-id='5e36e9b3-7665-022a-952d-01b5d769e1ef'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;resort&#92;&quot;:&#92;&quot;Universal Orlando Resort&#92;&quot;,&#92;&quot;park&#92;&quot;:&#92;&quot;Universal Epic Universe&#92;&quot;,&#92;&quot;rows&#92;&quot;:360,&#92;&quot;attractions&#92;&quot;:12,&#92;&quot;days&#92;&quot;:30,&#92;&quot;pct_wait_missing&#92;&quot;:1.4,&#92;&quot;attractions_never_posting&#92;&quot;:0},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Universal Orlando Resort&#92;&quot;,&#92;&quot;park&#92;&quot;:&#92;&quot;Universal Islands of Adventure&#92;&quot;,&#92;&quot;rows&#92;&quot;:517,&#92;&quot;attractions&#92;&quot;:18,&#92;&quot;days&#92;&quot;:30,&#92;&quot;pct_wait_missing&#92;&quot;:3.1,&#92;&quot;attractions_never_posting&#92;&quot;:0},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Universal Orlando Resort&#92;&quot;,&#92;&quot;park&#92;&quot;:&#92;&quot;Universal Studios Florida&#92;&quot;,&#92;&quot;rows&#92;&quot;:389,&#92;&quot;attractions&#92;&quot;:14,&#92;&quot;days&#92;&quot;:30,&#92;&quot;pct_wait_missing&#92;&quot;:7.2,&#92;&quot;attractions_never_posting&#92;&quot;:1},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;park&#92;&quot;:&#92;&quot;Disney&#x27;s Animal Kingdom Theme Park&#92;&quot;,&#92;&quot;rows&#92;&quot;:450,&#92;&quot;attractions&#92;&quot;:15,&#92;&quot;days&#92;&quot;:30,&#92;&quot;pct_wait_missing&#92;&quot;:34.4,&#92;&quot;attractions_never_posting&#92;&quot;:5},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;park&#92;&quot;:&#92;&quot;Disney&#x27;s Blizzard Beach Water Park&#92;&quot;,&#92;&quot;rows&#92;&quot;:264,&#92;&quot;attractions&#92;&quot;:11,&#92;&quot;days&#92;&quot;:24,&#92;&quot;pct_wait_missing&#92;&quot;:100.0,&#92;&quot;attractions_never_posting&#92;&quot;:11},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;park&#92;&quot;:&#92;&quot;Disney&#x27;s Hollywood Studios&#92;&quot;,&#92;&quot;rows&#92;&quot;:390,&#92;&quot;attractions&#92;&quot;:13,&#92;&quot;days&#92;&quot;:30,&#92;&quot;pct_wait_missing&#92;&quot;:23.1,&#92;&quot;attractions_never_posting&#92;&quot;:3},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;park&#92;&quot;:&#92;&quot;Disney&#x27;s Typhoon Lagoon Water Park&#92;&quot;,&#92;&quot;rows&#92;&quot;:1,&#92;&quot;attractions&#92;&quot;:1,&#92;&quot;days&#92;&quot;:1,&#92;&quot;pct_wait_missing&#92;&quot;:100.0,&#92;&quot;attractions_never_posting&#92;&quot;:1},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;park&#92;&quot;:&#92;&quot;EPCOT&#92;&quot;,&#92;&quot;rows&#92;&quot;:990,&#92;&quot;attractions&#92;&quot;:33,&#92;&quot;days&#92;&quot;:30,&#92;&quot;pct_wait_missing&#92;&quot;:52.1,&#92;&quot;attractions_never_posting&#92;&quot;:16},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;park&#92;&quot;:&#92;&quot;Magic Kingdom Park&#92;&quot;,&#92;&quot;rows&#92;&quot;:997,&#92;&quot;attractions&#92;&quot;:35,&#92;&quot;days&#92;&quot;:30,&#92;&quot;pct_wait_missing&#92;&quot;:13.2,&#92;&quot;attractions_never_posting&#92;&quot;:6}]&quot;' data-total-rows='9' data-total-columns='7' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;resort&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;park&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;rows&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;attractions&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;days&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;pct_wait_missing&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;attractions_never_posting&quot;,[&quot;integer&quot;,&quot;int64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "626e8fcd7a12e2ed0b894f79cac30c35",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "ea8d8340034754971731cad48e90b062",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='SFPL-0' random-id='bdffe9b2-80c0-d342-3859-aaaca1b5fb08'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;attraction&#92;&quot;:&#92;&quot;Advanced Training Lab&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:0,&#92;&quot;mean_wait&#92;&quot;:NaN,&#92;&quot;median_operating_min&#92;&quot;:360.0},{&#92;&quot;attraction&#92;&quot;:&#92;&quot;American Heritage Gallery&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:0,&#92;&quot;mean_wait&#92;&quot;:NaN,&#92;&quot;median_operating_min&#92;&quot;:720.0},{&#92;&quot;attraction&#92;&quot;:&#92;&quot;Awesome Planet&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:0,&#92;&quot;mean_wait&#92;&quot;:NaN,&#92;&quot;median_operating_min&#92;&quot;:718.0},{&#92;&quot;attraction&#92;&quot;:&#92;&quot;The American Adventure&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:0,&#92;&quot;mean_wait&#92;&quot;:NaN,&#92;&quot;median_operating_min&#92;&quot;:585.0},{&#92;&quot;attraction&#92;&quot;:&#92;&quot;Bijutsu-kan Gallery&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:0,&#92;&quot;mean_wait&#92;&quot;:NaN,&#92;&quot;median_operating_min&#92;&quot;:720.0},{&#92;&quot;attraction&#92;&quot;:&#92;&quot;Bruce&#x27;s Shark World&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:0,&#92;&quot;mean_wait&#92;&quot;:NaN,&#92;&quot;median_operating_min&#92;&quot;:720.0},{&#92;&quot;attraction&#92;&quot;:&#92;&quot;Stave Church Gallery&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:0,&#92;&quot;mean_wait&#92;&quot;:NaN,&#92;&quot;median_operating_min&#92;&quot;:720.0},{&#92;&quot;attraction&#92;&quot;:&#92;&quot;Disney and Pixar Short Film Festival&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:0,&#92;&quot;mean_wait&#92;&quot;:NaN,&#92;&quot;median_operating_min&#92;&quot;:718.0},{&#92;&quot;attraction&#92;&quot;:&#92;&quot;SeaBase Aquarium&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:0,&#92;&quot;mean_wait&#92;&quot;:NaN,&#92;&quot;median_operating_min&#92;&quot;:750.0},{&#92;&quot;attraction&#92;&quot;:&#92;&quot;Gallery of Arts and History&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:0,&#92;&quot;mean_wait&#92;&quot;:NaN,&#92;&quot;median_operating_min&#92;&quot;:720.0},{&#92;&quot;attraction&#92;&quot;:&#92;&quot;Project Tomorrow: Inventing the Wonders of the Future&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:0,&#92;&quot;mean_wait&#92;&quot;:NaN,&#92;&quot;median_operating_min&#92;&quot;:720.0},{&#92;&quot;attraction&#92;&quot;:&#92;&quot;Palais du Cin&#92;&#92;u00e9ma&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:0,&#92;&quot;mean_wait&#92;&quot;:NaN,&#92;&quot;median_operating_min&#92;&quot;:750.0}]&quot;' data-total-rows='33' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='12' data-field-types='[[&quot;attraction&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;days_with_wait&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;mean_wait&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;median_operating_min&quot;,[&quot;number&quot;,&quot;float64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "3a4de3c9cc03f756c3f656e3beae2595",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "d1a5f9393bc6076ae5b78b19940cbb27",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='RGSE-0' random-id='2f558788-9a8a-dbdc-8641-a87a917a3019'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-03 00:00:00&#92;&quot;,&#92;&quot;median_operating_min&#92;&quot;:687.5,&#92;&quot;latest_close_utc&#92;&quot;:&#92;&quot;2026-12-04 06:07:51+00:00&#92;&quot;},{&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-04 00:00:00&#92;&quot;,&#92;&quot;median_operating_min&#92;&quot;:691.0,&#92;&quot;latest_close_utc&#92;&quot;:&#92;&quot;2026-12-05 05:39:43+00:00&#92;&quot;},{&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-05 00:00:00&#92;&quot;,&#92;&quot;median_operating_min&#92;&quot;:720.0,&#92;&quot;latest_close_utc&#92;&quot;:&#92;&quot;2026-12-06 05:31:00+00:00&#92;&quot;},{&#92;&quot;date&#92;&quot;:&#92;&quot;2026-12-06 00:00:00&#92;&quot;,&#92;&quot;median_operating_min&#92;&quot;:469.0,&#92;&quot;latest_close_utc&#92;&quot;:&#92;&quot;2026-12-06 21:46:14+00:00&#92;&quot;}]&quot;' data-total-rows='4' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;date&quot;,[&quot;datetime&quot;,&quot;datetime64[ns]&quot;]],[&quot;median_operating_min&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;latest_close_utc&quot;,[&quot;datetime&quot;,&quot;datetime64[ns, UTC]&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "79d736ba77874b4381e8a6113b651a79",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "8f36a6e798fd7df996f73f38b4a5d423",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Fixed panel:</strong> 90 attractions that post a wait on all 29 days ({'Universal Orlando Resort': 35, 'Walt Disney World\u00ae Resort': 55}). <strong>Excluded because they post on only some days:</strong></span></span><marimo-ui-element object-id='emfo-0' random-id='edbcd7bb-b311-5e61-47c9-268f1ef4dc92'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;resort&#92;&quot;:&#92;&quot;Universal Orlando Resort&#92;&quot;,&#92;&quot;attraction&#92;&quot;:&#92;&quot;Jurassic Park River Adventure&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:4,&#92;&quot;mean_wait&#92;&quot;:47.5,&#92;&quot;max_wait&#92;&quot;:105.0},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Universal Orlando Resort&#92;&quot;,&#92;&quot;attraction&#92;&quot;:&#92;&quot;Hogwarts&#92;&#92;u2122 Express - First Train&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:2,&#92;&quot;mean_wait&#92;&quot;:22.5,&#92;&quot;max_wait&#92;&quot;:40.0},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;attraction&#92;&quot;:&#92;&quot;Impressions de France&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:27,&#92;&quot;mean_wait&#92;&quot;:22.2,&#92;&quot;max_wait&#92;&quot;:25.0},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;attraction&#92;&quot;:&#92;&quot;Walt Disney World Railroad - Main Street, U.S.A.&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:28,&#92;&quot;mean_wait&#92;&quot;:18.6,&#92;&quot;max_wait&#92;&quot;:22.0},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;attraction&#92;&quot;:&#92;&quot;Walt Disney World Railroad - Fantasyland&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:28,&#92;&quot;mean_wait&#92;&quot;:18.5,&#92;&quot;max_wait&#92;&quot;:25.0},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;attraction&#92;&quot;:&#92;&quot;Beauty and the Beast Sing-Along&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:26,&#92;&quot;mean_wait&#92;&quot;:15.7,&#92;&quot;max_wait&#92;&quot;:20.0},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;attraction&#92;&quot;:&#92;&quot;Reflections of China&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:26,&#92;&quot;mean_wait&#92;&quot;:15.2,&#92;&quot;max_wait&#92;&quot;:20.0},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;attraction&#92;&quot;:&#92;&quot;The Hall of Presidents&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:28,&#92;&quot;mean_wait&#92;&quot;:15.0,&#92;&quot;max_wait&#92;&quot;:15.0},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Walt Disney World&#92;&#92;u00ae Resort&#92;&quot;,&#92;&quot;attraction&#92;&quot;:&#92;&quot;Country Bear Musical Jamboree&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:28,&#92;&quot;mean_wait&#92;&quot;:10.0,&#92;&quot;max_wait&#92;&quot;:10.0},{&#92;&quot;resort&#92;&quot;:&#92;&quot;Universal Orlando Resort&#92;&quot;,&#92;&quot;attraction&#92;&quot;:&#92;&quot;Caro-Seuss-el&#92;&#92;u2122&#92;&quot;,&#92;&quot;days_with_wait&#92;&quot;:24,&#92;&quot;mean_wait&#92;&quot;:9.0,&#92;&quot;max_wait&#92;&quot;:21.0}]&quot;' data-total-rows='19' data-total-columns='5' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;resort&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;attraction&quot;,[&quot;string&quot;,&quot;object&quot;]],[&quot;days_with_wait&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;mean_wait&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;max_wait&quot;,[&quot;number&quot;,&quot;float64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "804ea790dc06bc62195eb71ad92b7379",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "2c101f2d02a0cff8a2579ce14e9b3d7d",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "63e5a0e2fc44051fd1b405f1a31cd921",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "7dbbe425f1f0da2ddaad30656de132d7",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "ea24ede9414bc76adee7facc656f7873",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "6b853205cb148a720a9a26498968d718",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "1af6865d985e23775d64d6303d4f07dd",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "7747a70e89005162d8050c5c2456cbd8",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "beba25b3620785abd56ef5a7eb8ccac0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"3-analysis\">3. Analysis</h1>\n<h2 id=\"3a-do-the-two-resorts-follow-similar-temporal-patterns\">3a. Do the two resorts follow similar temporal patterns?</h2>\n<span class=\"paragraph\"><strong>Method choice.</strong> Correlating the <em>levels</em> of two series that both rise in the same holiday week overstates their\nsimilarity: any two things that peak at Thanksgiving correlate. We therefore correlate <strong>day-to-day changes</strong>, and\nthen ask whether the size of the calendar effects differs by regressing the <strong>gap</strong> (Universal \u2212 Disney) on weekend\nand holiday dummies. If the patterns were identical in minutes, both slopes would be zero.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "fde78550aabcb8596de0546ba5ba39ba",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "e11aaab2b2f31fe93bf0585850d7fc81",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "6a3bdd670bde723f95ccb7c1d417139e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "9a3ecf00b61452ad582a6765e02ddbd2",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "2069d6716873677b9c5e30809a1a98eb",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "ac6479ec66f2309a4a706dfabfe9f6dc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"3b-how-accurately-can-daily-waits-be-predicted\">3b. How accurately can daily waits be predicted?</h2>\n<span class=\"paragraph\"><strong>Method choice: rolling-origin evaluation.</strong> Sean's draft used one split (train on 25 days, test on the last 5),\nand fjguan's used another (23/7). With so few days, one split is a coin toss: the score depends on which five days\nhappen to be held out. Instead, for each day from <strong>21 November onward</strong> (15 test days) we refit every model on\n<em>all earlier days only</em> and forecast that one day. The first training window is 14 days, enough for a lag-7\nmodel to exist. Test days include the whole holiday week, which is exactly what a forecaster must survive.</span>\n<span class=\"paragraph\"><strong>Models</strong> (the same seven for each resort):</span>\n<table>\n<thead>\n<tr>\n<th style=\"text-align: left;\">Model</th>\n<th style=\"text-align: left;\">Idea</th>\n<th style=\"text-align: left;\">From which draft</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\">Naive (yesterday)</td>\n<td style=\"text-align: left;\">tomorrow = today. Equal to ARIMA(0,1,0), Sean's chosen model</td>\n<td style=\"text-align: left;\">Sean</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">Seasonal naive</td>\n<td style=\"text-align: left;\">tomorrow = same weekday last week</td>\n<td style=\"text-align: left;\">new (tests weekly cycle)</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">Training mean</td>\n<td style=\"text-align: left;\">tomorrow = average so far</td>\n<td style=\"text-align: left;\">new</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">Regression: weekend + holiday</td>\n<td style=\"text-align: left;\">calendar only; holiday term added once \u2265 2 holiday days are in training</td>\n<td style=\"text-align: left;\">Xiwenm's idea, fjguan's flag</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">ARIMA(1,0,0)</td>\n<td style=\"text-align: left;\">today pulls toward the mean at rate \u03c6 (ACF in 3a supports AR(1))</td>\n<td style=\"text-align: left;\">new</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">ARIMA(0,1,1)</td>\n<td style=\"text-align: left;\">random walk with smoothing</td>\n<td style=\"text-align: left;\">Sean's candidate set</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">SARIMA(1,0,0)(1,0,0)7</td>\n<td style=\"text-align: left;\">AR(1) plus a weekly seasonal term</td>\n<td style=\"text-align: left;\">fjguan's SARIMAX idea</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">The next cell refits the models for each test day.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "d738726cd616614a686a3311786be87f",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "54432febfb5e9181933b073f6ae54d4e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "89cb423058452ce45988a55419e21384",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "5ad875dcd200be832c52eea5174235b8",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "0d9d0518cbfc55a259cef55c0bb21296",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "519b8b5a0a59938d2d77f2c46e095f2b",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "TXez",
+      "code_hash": "6cd265c95bd52f29da8da2e57299aa0a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"4-limitations\">4. Limitations</h1>\n<ol>\n<li><strong>One month, one holiday.</strong> All holiday effects rest on a single Thanksgiving (9 days). We cannot tell a\n   Thanksgiving effect from \"late November 2026\" in general, and the holiday window (21\u201329 Nov) was fixed from\n   the school calendar <em>after</em> we had seen the plot, so its p-values are optimistic. Before believing the\n   2\u20134\u00d7 amplitude difference, a sceptical reader would want to see it repeat at Christmas or in other years.</li>\n<li><strong>Too short to test seasonality fairly.</strong> Fourteen training days hold only two weekly cycles, so the SARIMA\n   term is estimated from two data points per weekday. We reject a weekly cycle <em>in this month</em>, which is\n   dominated by the holiday, not weekly cycles in general. A year of data could easily show a Saturday peak.</li>\n<li><strong>One-day-ahead only.</strong> Visitors plan days or weeks ahead. Our errors are a lower bound on what a week-ahead\n   forecast would achieve, and with 15 test days we could not estimate longer horizons with any precision.</li>\n<li><strong>Posted waits are not actual waits.</strong> Parks post waits that are often padded, and the padding policy may\n   differ between Disney and Universal. Our \"amplitude difference\" could partly be a posting-policy difference,\n   not a crowd difference. Actual-wait data (for example, user-timed queues) would separate the two.</li>\n<li><strong>The average depends on which rides are averaged.</strong> The fixed panel keeps the 90 rides that post every day.\n   Rides that were closed for some days are excluded, so a ride's closure, which itself shifts guests to other\n   rides, is invisible. Parks are weighted equally within a resort (4 at Disney, 3 at Universal). Weighting by\n   ride count would give Magic Kingdom more influence.</li>\n<li><strong>25 November is unexplained.</strong> Both resorts drop together, consistent with weather, but the data contain no\n   weather. Without that day the correlation of daily changes falls by about a quarter (3a). Joining hourly\n   weather data would test whether the shared component is mostly weather.</li>\n<li><strong>Unmodelled drivers.</strong> Ticket prices, special events (Universal's holiday events and Disney's\n   after-hours parties close parks early) and park hours all affect the daily mean and are not in the data.</li>\n</ol>\n<span class=\"paragraph\"><strong>With more time or better data:</strong> a full year from the same source (several holidays, about 52 weekly cycles),\nhourly weather, park-hour schedules and event calendars as regressors, and a week-ahead evaluation. We would\nalso return to the ride-level downtime question, which needs that much longer panel.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dNNg",
+      "code_hash": "df5b93efeefc62a00958be53229b41d1",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "yCnT",
+      "code_hash": "39a612557b069527fc00070e64787ea0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"appendix-a-what-changed-from-the-three-drafts\">Appendix A: what changed from the three drafts</h1>\n<table>\n<thead>\n<tr>\n<th style=\"text-align: left;\">Issue in a draft</th>\n<th style=\"text-align: left;\">What we did</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: left;\">Sean: \"best\" model ARIMA(0,1,0) compared with a last-value baseline. These are the same forecast, so the comparison could only ever be a tie</td>\n<td style=\"text-align: left;\">Naive is now named as the benchmark, and real alternatives are scored against it</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">Sean: AIC used to compare ARIMA(1,0,0) with d = 1 models. AIC is not comparable across differencing orders</td>\n<td style=\"text-align: left;\">Models are compared by out-of-sample error only</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">Sean and fjguan: one train/test split (25/5, 23/7)</td>\n<td style=\"text-align: left;\">Rolling-origin, 15 one-day-ahead forecasts</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">Sean: 6 Dec in the test set</td>\n<td style=\"text-align: left;\">6 Dec found to be truncated and dropped (2.3)</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">fjguan: <code>park_csv_with_dates</code> built dates from <code>park_csv</code> (before parks were dropped) and assigned them to the filtered frame, misaligning rows</td>\n<td style=\"text-align: left;\">Dates parsed once at load (<code>parse_dates</code>), so there is no realignment</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">fjguan: SARIMAX holiday flag is 0 on every test day (30 Nov \u2013 6 Dec), so it could not help on test</td>\n<td style=\"text-align: left;\">Test window now covers the holiday, and the holiday term enters only once it can be estimated</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">fjguan / Xiwenm: dropped all of EPCOT</td>\n<td style=\"text-align: left;\">Missingness shown to be structural. Only never-posting attractions dropped, with a sensitivity check</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">Xiwenm: downtime regression proposed but not built</td>\n<td style=\"text-align: left;\">Question narrowed, with the reason given in Section 1</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">All: the set of rides averaged changed from day to day</td>\n<td style=\"text-align: left;\">Fixed panel of always-reporting rides</td>\n</tr>\n<tr>\n<td style=\"text-align: left;\">All: Universal-only or one-park-at-a-time</td>\n<td style=\"text-align: left;\">Both resorts, same models, compared directly</td>\n</tr>\n</tbody>\n</table>\n<h1 id=\"appendix-b-ai-disclosure\">Appendix B: AI disclosure</h1>\n<span class=\"paragraph\">We used Claude (Anthropic) to consolidate the three drafts, find the bugs listed above, write the analysis code\nand draft the explanatory text. The team made and checked the judgement calls: the question, which outliers are\nreal, the holiday window, and which limitation matters most. <em>(Edit this paragraph to describe your team's\nactual use.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
