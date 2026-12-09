@@ -232,7 +232,7 @@ def _(WAIT, panel, valid):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Intermittent reporting could cause changes in daily averages to reflect attraction coverage rather than wait times. We retained 90 of 109 attractions reporting waits on all 29 complete days, producing 2,610 observations. However, this excluded attractions such as Jurassic Park River Adventure, which averaged 47.5 minutes across four reporting days. We therefore compared cleaning approaches to evaluate this trade-off.
+    Intermittent reporting could cause changes in daily averages to reflect attraction coverage rather than actual changes in wait times. Of the 109 attractions with usable wait records, we retained the 90 that reported waits on all 29 complete days, producing 2,610 observations. This ensures that we compare the same attractions across dates. However, this excluded attractions such as Jurassic Park River Adventure, which averaged 47.5 minutes across four reporting days. We therefore compared cleaning approaches to evaluate whether improved consistency came at the expense of representativeness.
     """)
     return
 
@@ -440,11 +440,11 @@ def _(HOLIDAY, panel, pd, resort_daily, valid):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    We averaged attraction waits within parks before equally weighting parks within each resort. Across 29 days, Universal exhibited greater daily variability than Disney (SD: 11.50 versus 4.90 minutes).
+    We averaged attraction waits within parks before equally weighting parks within each resort to prevent parks with more reporting attractions from disproportionately influencing resort-level averages. Across 29 days, Universal exhibited greater daily variability than Disney (SD: 11.50 versus 4.90 minutes).
 
     Both resorts experienced increased waits during the November 21–29 Thanksgiving window and an unexpected drop on November 25. Universal's average fell from 52.61 to 23.25 minutes.
 
-    Across three cleaning approaches, daily-change correlations remained between 0.73 and 0.76, and Universal consistently experienced larger holiday increases. This suggests our main findings are robust to these cleaning choices. These patterns motivated further investigation of cross-resort relationships, calendar effects, and forecasting accuracy.
+    Across three cleaning approaches, daily-change correlations remained between 0.73 and 0.76, and Universal consistently experienced larger holiday increases. This suggests these findings are robust to the cleaning choices examined and supports retaining EPCOT within the fixed panel. These patterns motivated further investigation of cross-resort relationships, calendar effects, and forecasting accuracy.
     """)
     return
 
@@ -497,6 +497,8 @@ def _(SHOCK_DAY, daily_changes, pd):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
+    We examined daily changes rather than absolute wait times to determine whether the resorts experienced similar day-to-day fluctuations.
+
     The Pearson correlation between day-to-day wait-time changes was 0.759, indicating a strong positive relationship. Excluding the November 25 drop and subsequent rebound reduced the correlation to 0.565. This suggests that the resorts generally experienced similar fluctuations, although the strength of their relationship was partially influenced by an unusual shared fluctuation.
     """)
     return
@@ -562,6 +564,8 @@ def _(gap_fits, pd):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
+    We modeled each resort separately and regressed the Universal–Disney difference to directly assess whether calendar-related changes differed between resorts.
+
     Holding weekend status constant, Thanksgiving was associated with increases of 4.34 minutes at Disney and 16.22 minutes at Universal. Disney's increase was not statistically significant (p = 0.066), whereas Universal's was (p < 0.001). The Universal–Disney gap widened by 11.88 minutes during Thanksgiving (95% CI: 8.09–15.67) and 4.01 minutes on weekends (95% CI: 0.35–7.67).
 
     Residual lag-1 autocorrelations ranged from 0.151 to 0.385. We used Newey–West standard errors with two lags to account for temporal dependence. The models assume additive calendar effects, and the small sample limits statistical reliability. These results describe associations rather than causal effects.
@@ -631,7 +635,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    We evaluated five forecasting methods using expanding training windows, beginning with 14 observations and predicting the next day. Each model was refitted using only earlier observations, producing 15 one-day-ahead forecasts per resort. We compared mean absolute error (MAE) and root mean squared error (RMSE), both measured in minutes.
+    We evaluated five forecasting methods using expanding training windows, beginning with 14 observations. Naive and seasonal naive use waits from one and seven days earlier, respectively. Calendar regression incorporates weekends and holidays, adding the holiday indicator after two holiday observations. ARIMA captures short-term dependence, while SARIMA additionally incorporates weekly dependence. Each model used only earlier observations for fitting, producing 15 one-day-ahead forecasts per resort. We compared mean absolute error (MAE) and root mean squared error (RMSE), both measured in minutes.
     """)
     return
 
@@ -773,7 +777,7 @@ def _(COLORS, daily, forecasts, mdates, plt, scores):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The naive baseline produced MAEs of 4.56 minutes at Disney and 9.28 minutes at Universal. SARIMA performed best at Disney (4.08 minutes), while calendar regression performed best at Universal (9.06 minutes). These improvements were modest. Seasonal naive performed worst at both resorts. Forecast errors were consistently larger during Thanksgiving than ordinary days, suggesting that holiday-related fluctuations were particularly difficult to predict.
+    The naive baseline produced MAEs of 4.56 minutes at Disney and 9.28 minutes at Universal. SARIMA performed best at Disney (4.08 minutes), while calendar regression performed best at Universal (9.06 minutes). These improvements were modest. Seasonal naive performed worst at both resorts. Forecast errors were generally larger during Thanksgiving, except for Universal's seasonal naive model, suggesting that holiday-related fluctuations were particularly difficult to predict.
     """)
     return
 
@@ -799,7 +803,7 @@ def _(mo):
 
     Our regression models assume additive calendar effects and omit potentially important explanatory variables. Although Newey–West standard errors account for temporal dependence when estimating uncertainty, the small sample limits statistical reliability.
 
-    The forecasting evaluation includes only 15 predictions per resort, with an initial training window of 14 days. This limits our ability to estimate weekly patterns. Additionally, selecting the fixed panel and Thanksgiving window using the full dataset introduces potential look-ahead bias, making our forecasting evaluation retrospective rather than strictly prospective.
+    The forecasting evaluation includes only 15 predictions per resort, with an initial training window of 14 days. This limits our ability to estimate weekly patterns. Additionally, selecting the fixed panel and Thanksgiving window using the full dataset introduces potential look-ahead bias, making our forecasting evaluation retrospective rather than strictly prospective. A skeptical reader should therefore require independent forecasting evaluations before concluding that the observed model rankings would persist.
 
     Future research should incorporate several months or years of data, including weather, operating schedules, attraction closures, and actual queue times. Evaluating forecasts across multiple holiday and ordinary periods using predetermined selection criteria would provide stronger evidence of recurring patterns and whether complex models consistently improve forecasting accuracy.
     """)
@@ -830,13 +834,15 @@ def _(pd, scores):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    One important analytical decision was whether to incorporate weekly seasonality into our forecasting models. In `forecast_eval`, we compared an AR(1) model with and without a seven-day seasonal term using identical expanding training windows. We evaluated their performance across the same 15 dates in `forecast_scores`.
+    **Decision:** We chose not to prioritize weekly seasonality when selecting an autoregressive forecasting model. In the `forecast_eval` cell, we compared ARIMA with SARIMA, which adds a seven-day seasonal component. Both models used identical expanding training windows and were evaluated across the same 15 dates in the `forecast_scores` cell.
 
-    The strongest argument for including weekly seasonality is that theme park attendance may follow recurring patterns associated with school schedules, work schedules, and weekend travel.
+    **Strongest alternative:** Including weekly seasonality is reasonable because theme park attendance may follow recurring patterns associated with school schedules, work schedules, and weekend travel. SARIMA could capture relationships that a nonseasonal ARIMA model would overlook.
 
-    At Disney, ARIMA and SARIMA produced MAEs of 4.24 and 4.08 minutes, respectively. At Universal, the corresponding MAEs were 9.57 and 9.47 minutes. Although SARIMA improved accuracy at both resorts, the improvements were only 3.8% and 1.0%, respectively. Furthermore, seasonal naive performed substantially worse than the previous-day baseline at both resorts.
+    **Evidence:** At Disney, ARIMA and SARIMA produced MAEs of 4.24 and 4.08 minutes, respectively. At Universal, the corresponding MAEs were 9.57 and 9.47 minutes. Although SARIMA improved accuracy at both resorts, these improvements were only 0.16 minutes (3.8%) and 0.10 minutes (1.0%). Furthermore, seasonal naive performed substantially worse than the previous-day baseline at both resorts.
 
-    We preferred the simpler nonseasonal specification because these marginal improvements did not justify additional complexity given only 29 observations. Negative lag-7 autocorrelations also provided limited support for recurring weekly patterns. This does not establish that weekly seasonality is absent. We would reconsider incorporating weekly seasonality if it consistently produced meaningful reductions in forecasting errors across longer observation periods containing multiple holidays and ordinary weeks.
+    **Defense:** With only 29 observations, we considered these improvements too small to justify estimating an additional seasonal parameter. Negative lag-7 autocorrelations also provided limited evidence of positive weekly recurrence. Our decision favors interpretability and simplicity rather than selecting a model solely because it achieved the lowest observed error. This preference applies specifically to the comparison between ARIMA and SARIMA, not all five forecasting methods.
+
+    **Reconsideration:** We would reconsider this decision if weekly seasonality consistently produced meaningful reductions in forecasting errors across longer, independent evaluation periods containing multiple holidays and ordinary weeks.
     """)
     return
 
