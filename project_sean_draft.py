@@ -797,15 +797,15 @@ def _(mo):
     mo.md(r"""
     ## 4. Limitations
 
-    Our primary limitation is the short observation period of 29 days, which includes only one Thanksgiving. Additionally, the Thanksgiving window was selected after examining the data, introducing potential selection bias. We cannot distinguish holiday-related effects from weather, special events, or changes in operating schedules. Consequently, our findings may not generalize to other holidays or years.
+    Our primary limitation is the short observation period of 29 days, which includes only one Thanksgiving. The Thanksgiving period may have disrupted typical weekday and weekend patterns. Selecting this window after examining the data introduces potential selection bias. We cannot distinguish holiday effects from weather, special events, or operating schedules, limiting the generalizability of our findings.
 
-    The fixed panel improves consistency across dates but excludes intermittently reporting attractions, potentially overlooking the effects of ride closures and changing visitor demand. Equal park weighting does not reflect how visitors distribute their time across parks. Furthermore, posted standby waits may differ from actual queue times.
+    The fixed panel improves consistency but excludes intermittently reporting attractions, potentially overlooking ride closures and changing visitor demand. Equal park weighting does not reflect how visitors distribute their time across parks or account for differences in attraction counts across parks. Posted standby waits may also differ from actual queue times.
 
-    Our regression models assume additive calendar effects and omit potentially important explanatory variables. Although Newey–West standard errors account for temporal dependence when estimating uncertainty, the small sample limits statistical reliability.
+    Our regression models assume additive calendar effects and omit potentially important explanatory variables. Although Newey–West standard errors account for temporal dependence, the small sample limits statistical reliability.
 
-    The forecasting evaluation includes only 15 predictions per resort, with an initial training window of 14 days. This limits our ability to estimate weekly patterns. Additionally, selecting the fixed panel and Thanksgiving window using the full dataset introduces potential look-ahead bias, making our forecasting evaluation retrospective rather than strictly prospective. A skeptical reader should therefore require independent forecasting evaluations before concluding that the observed model rankings would persist.
+    The forecasting evaluation includes only 15 predictions per resort and an initial training window of 14 days, limiting our ability to estimate weekly patterns. Furthermore, neither ARIMA nor SARIMA explicitly incorporates holiday indicators, potentially limiting their ability to predict sudden changes in wait times around Thanksgiving. Selecting the fixed panel and Thanksgiving window using the full dataset also introduces potential look-ahead bias, making the evaluation retrospective rather than strictly prospective.
 
-    Future research should incorporate several months or years of data, including weather, operating schedules, attraction closures, and actual queue times. Evaluating forecasts across multiple holiday and ordinary periods using predetermined selection criteria would provide stronger evidence of recurring patterns and whether complex models consistently improve forecasting accuracy.
+    Future research should incorporate longer observation periods, weather, operating schedules, attraction closures, and actual queue times. Independent forecasting evaluations across multiple holiday and ordinary periods using predetermined criteria would help determine whether recurring patterns exist and whether more complex models consistently improve forecasting accuracy.
     """)
     return
 
